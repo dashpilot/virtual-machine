@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="nl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Bunny Static Builder</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="bg" aria-hidden="true"></div>
+    <main class="shell">
+      <header class="brand">
+        <p class="logo">Bunny Static Builder</p>
+        <p class="tagline">
+          Bouw een GitHub-repo als statische site en upload naar Bunny Storage.
+        </p>
+      </header>
+
+      <form id="deploy-form" class="form" autocomplete="off">
+        <label class="field">
+          <span>GitHub repository</span>
+          <input
+            id="repoUrl"
+            name="repoUrl"
+            type="url"
+            required
+            placeholder="https://github.com/owner/repo"
+            spellcheck="false"
+          />
+        </label>
+
+        <div class="row">
+          <label class="field">
+            <span>Branch <em>(optioneel)</em></span>
+            <input id="branch" name="branch" type="text" placeholder="main" spellcheck="false" />
+          </label>
+          <label class="field">
+            <span>Storage pad <em>(optioneel)</em></span>
+            <input
+              id="remotePath"
+              name="remotePath"
+              type="text"
+              placeholder="sites/my-app"
+              spellcheck="false"
+            />
+          </label>
+        </div>
+
+        <button type="submit" id="submit" class="cta">Bouwen &amp; uploaden</button>
+      </form>
+
+      <section class="status-panel" aria-live="polite">
+        <div class="meta">
+          <span id="health" class="pill">Checking…</span>
+          <span id="progress" class="pill muted" hidden>0/0</span>
+        </div>
+        <pre id="log" class="log" aria-label="Build log"></pre>
+        <p id="result" class="result" hidden></p>
+      </section>
+    </main>
+    <script src="/app.js"></script>
+  </body>
+</html>

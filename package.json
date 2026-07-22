@@ -1,0 +1,17 @@
+{
+  "name": "bunny-static-builder",
+  "version": "1.0.0",
+  "description": "Build GitHub repos as static sites and deploy to BunnyCDN Storage",
+  "type": "module",
+  "scripts": {
+    "start": "node src/index.js",
+    "dev": "node --watch src/index.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "mime-types": "^2.1.35"
+  }
+}
